@@ -2,6 +2,20 @@
 
 Public, revision-pinned AI-assisted review reports for SONiC pull requests.
 
+## This fork
+
+Publish new reports to **pnakka28/sonic-review-reports** using one independent feature branch and
+one PR per target PR. Both the report PR base and head belong to this fork; base is `main`.
+Do not open report PRs against upstream. Follow [WORKFLOW.md](WORKFLOW.md) for publication,
+labels, historical snapshots and human-controlled lifecycle.
+
+The initial migration adds 28 saved snapshots for 24 public target PRs through separate report
+PRs, not directly to `main`. Private-source material and raw review artifacts remain local.
+Reports are historical copies, not fresh reviews. Inherited report/site links and authorizations
+below remain attributable to their original owner; they do not establish this fork's services
+or permissions. Recurring discovery/review automation and a fork-specific Pages site are
+**not enabled**.
+
 Reports are discussed in pull requests here before anyone decides whether to submit feedback to the target repository. A report's recommendation is not a submitted GitHub review and does not establish CI, image or hardware qualification.
 
 This repository is being piloted. Report analysis and repository-wide documentation are reviewed in separate pull requests.
@@ -146,3 +160,11 @@ Stale historical findings are not automatically current blockers. Categories do 
 ### Historical archival
 
 New actionable report intake normally excludes already-terminal targets. An existing historical report can be explicitly retained and merged as an archive, with no live target-action page. The original reasoning, previous closure/reopening decisions and terminal outcome remain recorded; archival does not certify every finding was fixed.
+
+### Fork indexing labels
+
+- **repo:\<repository\>:** target repository, such as `repo:sonic-mgmt`.
+- **Historical Import:** a saved historical report, not a fresh review.
+
+These are orthogonal to category and workflow state. Do not infer current blocking findings
+or submitted target feedback from a historical recommendation.
