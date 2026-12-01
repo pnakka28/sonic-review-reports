@@ -13,6 +13,10 @@
 - Optional nit/question IDs:
 - Source recommendation:
 - CI/deployment gates:
+- Findings labels: Blocking Findings / No Blocking Findings; Non-blocking Findings if applicable
+- Target CI label: CI Not Verified (replace after triage)
+- CI observation: target SHA, tracked checks, observed time and any read error
+- Submitted feedback: verified receipt URL, target SHA and time, or explicitly unknown/not submitted
 
 ## Human review
 Comment on report lines or reference an issue ID. Questions, severity changes and accepted deferrals will be recorded in normal commits without renumbering issues.

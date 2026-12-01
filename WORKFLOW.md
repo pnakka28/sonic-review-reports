@@ -69,6 +69,8 @@ remote as a publication destination.
 
 Apply exactly one origin category and exactly one workflow-state label from the taxonomy in
 [README.md](README.md#report-labels). Preserve unrelated labels when changing state.
+The versioned catalog is [.github/labels.json](.github/labels.json); add or reconcile definitions
+in this fork only. Do not delete unrelated repository labels or mutate target labels.
 
 - `Focused Review`: directly requested review.
 - `Community Service`: proactive review, only when that is the actual origin.
@@ -84,6 +86,33 @@ Do not apply `Blocking Findings` merely because a stale snapshot once reported b
 `Target Approved`, `Target Changes Requested` or `Target Commented` only after verifying actual
 feedback submitted by this fork's operator; a saved recommendation or another person's review is
 not a submission receipt.
+
+For each new report or substantive update:
+
+1. Select the workflow state separately from findings and CI. `Waiting Author Response` requires
+   submitted feedback and an actual outstanding response; `Waiting CI` requires cleared source
+   review with CI as the remaining gate.
+2. Apply `Blocking Findings` or `No Blocking Findings` only for actually reviewed, current scope,
+   never both. Add `Non-blocking Findings` if optional comments also exist. Keep
+   `Coverage Incomplete` when required review coverage is missing, even if no blockers were found.
+3. Use exactly one of `CI Green`, `CI Pending`, `CI Failed` or `CI Not Verified` after triage.
+   Record target SHA, check scope, observation time and any read error in the PR body.
+   A failure takes precedence over pending checks; missing/unknown checks cannot produce green.
+4. On target-head advancement, use `Needs Report Update`, clear unsupported current findings
+   labels, and replace the old CI label with `CI Not Verified` until rechecked. Retain the old
+   evidence and issue history in the report rather than silently deleting it.
+5. Apply feedback labels only with operator-specific receipts. Keep at most one of
+   `Target Approved` and `Target Changes Requested`, reflecting the latest effective formal
+   review; remove a dismissed state when no effective review remains. `Target Commented` may
+   coexist with either. `Feedback Not Submitted` requires verified absence for this review cycle
+   and is removed when feedback is submitted. Unknown submission status stays unlabeled.
+
+Example: a report with blockers and nits, passing target checks and submitted questions can have
+`Focused Review`, `Waiting Author Response`, `Blocking Findings`, `Non-blocking Findings`,
+`CI Green`, `Target Commented` and its `repo:` label simultaneously. No approval is implied.
+
+Existing historical imports are not automatically reclassified when definitions are added.
+There is no scheduled label updater; each change requires evidence-based manual/assisted triage.
 
 ## Historical migration
 

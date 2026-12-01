@@ -124,6 +124,10 @@ Reports and the site are evolving. Check the PR description for actual publicati
 
 Labels distinguish review origin, current workflow state, and verified feedback. A label is not an automatic target verdict or permission to merge.
 
+The versioned [label catalog](.github/labels.json) defines the review labels and their colors.
+These labels belong to this report fork, not the target repositories. Label creation does not
+enable automatic classification or monitoring.
+
 ### Category
 - **Focused Review:** directly requested review.
 - **Community Service:** proactive community-service review.
@@ -144,18 +148,59 @@ Keep exactly one current state on each report PR; preserve the detailed reason i
 | Archived | Report archived and its action page/branch cleanup verified. |
 
 ### Verified target feedback
-These describe feedback submitted through the report maintainer's account, not merely drafted recommendations or another reviewer's approval.
+These describe feedback submitted through this fork operator's account, not merely drafted recommendations or another reviewer's approval. Record the feedback URL, target SHA and submission time in the report PR body.
 
-- **Target Approved:** verified APPROVED review submitted to the target.
-- **Target Changes Requested:** verified REQUEST_CHANGES review submitted to the target.
-- **Target Commented:** verified comment-only target feedback.
+- **Target Approved:** latest effective formal review by this operator is a verified APPROVED review.
+- **Target Changes Requested:** latest effective formal review by this operator is a verified REQUEST_CHANGES review.
+- **Target Commented:** verified comment or comment-only review submitted in this review cycle.
+- **Feedback Not Submitted:** verified that this review cycle has not submitted target feedback; drafts do not count.
 - **Merged Without Our Approval:** the target merged without a verified approval from the maintainer's account before landing. This does not prove the report was ignored or unused; comments and other reviewers may still have informed the decision.
 
+Keep at most one of `Target Approved` and `Target Changes Requested`, using the latest effective
+formal review, including dismissals. `Target Commented` may coexist with either. Remove
+`Feedback Not Submitted` when feedback is submitted. An old receipt does not approve a new head;
+retain the receipt's SHA and mark the report for update when source advances. Leave feedback
+labels unset when submission status is unknown.
+
+### Findings
+
+| Label | Meaning |
+|---|---|
+| Blocking Findings | Confirmed blockers in the currently reviewed scope. |
+| Non-blocking Findings | Optional nits, questions or suggestions in that scope. |
+| No Blocking Findings | No blockers found in reviewed scope; not automatic approval or complete coverage. |
+
+`Blocking Findings` and `No Blocking Findings` are mutually exclusive. `Non-blocking Findings`
+can accompany either: a report can have both blockers and nits, or only nits. Unreviewed and
+stale snapshots do not establish any current findings label. Preserve previous issue dispositions
+in the report when removing superseded labels. `Coverage Incomplete` remains independent.
+
+### Target CI
+
+Keep exactly one CI label after triage, including `CI Not Verified` when evidence is unavailable.
+These describe the target PR, not the report repository's checks. Record the observed target SHA,
+check scope and observation time in the report PR body.
+
+| Label | Meaning |
+|---|---|
+| CI Green | All expected tracked checks have acceptable conclusions at the recorded current target head. |
+| CI Pending | Tracked checks are queued/running and none is known to have failed. |
+| CI Failed | A tracked check failed, was cancelled, timed out or needs action; document cause and pending checks. |
+| CI Not Verified | Head changed, query failed, checks were not inspected, or expected checks are missing. |
+
+Use `CI Failed` over `CI Pending` when failures and pending checks coexist. Accept neutral/skipped
+checks only where target policy permits; a skipped suite is not runtime validation. API failures
+and missing checks are not green CI. On a head change, replace the previous CI label with
+`CI Not Verified` until rechecked, and record any observation error visibly.
+
+`CI Green` can coexist with `Blocking Findings` or `Waiting Author Response`. `Waiting CI` is a
+workflow state only when source review has cleared and CI is the remaining gate; it is not a
+synonym for `CI Pending`. Green CI never establishes source approval or hardware qualification.
+
 ### Attention
-- **Blocking Findings:** confirmed blocking findings in the currently reviewed scope.
 - **Coverage Incomplete:** required review coverage is missing or partial.
 
-Stale historical findings are not automatically current blockers. Categories do not change when states change. Monitoring removes superseded state labels and preserves unrelated labels.
+Stale historical findings are not automatically current blockers. Categories do not change when states change. Label updates remove superseded state labels and preserve unrelated labels; this fork has no automatic monitor.
 
 ### Historical archival
 
