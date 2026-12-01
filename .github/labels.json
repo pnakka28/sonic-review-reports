@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Focused Review",
+    "color": "1d76db",
+    "description": "Directly requested review; not a target verdict"
+  },
+  {
+    "name": "Community Service",
+    "color": "5319e7",
+    "description": "Proactive community review; not a target verdict"
+  },
+  {
+    "name": "Awaiting Reviewer",
+    "color": "fbca04",
+    "description": "Report ready for human review"
+  },
+  {
+    "name": "Needs Report Update",
+    "color": "fbca04",
+    "description": "Target revision or evidence needs reconciliation"
+  },
+  {
+    "name": "Waiting Author Response",
+    "color": "d876e3",
+    "description": "Feedback submitted; waiting for author explanation or correction"
+  },
+  {
+    "name": "Waiting CI",
+    "color": "dbab09",
+    "description": "Source review cleared; remaining CI readiness gate"
+  },
+  {
+    "name": "Waiting External Review",
+    "color": "c2e0c6",
+    "description": "External reviewer agreement or repository landing decision remains"
+  },
+  {
+    "name": "Ready to Archive",
+    "color": "c5def5",
+    "description": "Target terminal; human review and archival are pending"
+  },
+  {
+    "name": "Archived",
+    "color": "ededed",
+    "description": "Report archived and applicable page and branch cleanup verified"
+  },
+  {
+    "name": "Blocking Findings",
+    "color": "b60205",
+    "description": "Confirmed blocking findings in the currently reviewed scope"
+  },
+  {
+    "name": "Non-blocking Findings",
+    "color": "fbca04",
+    "description": "Optional nits, questions or suggestions in the currently reviewed scope"
+  },
+  {
+    "name": "No Blocking Findings",
+    "color": "0e8a16",
+    "description": "No blockers found in reviewed scope; not proof of completeness or approval"
+  },
+  {
+    "name": "Coverage Incomplete",
+    "color": "d93f0b",
+    "description": "Current-head review coverage is not established"
+  },
+  {
+    "name": "CI Green",
+    "color": "0e8a16",
+    "description": "Tracked target checks acceptable at the recorded current head; not hardware qualification"
+  },
+  {
+    "name": "CI Pending",
+    "color": "dbab09",
+    "description": "Tracked target checks queued or running; no known failing check"
+  },
+  {
+    "name": "CI Failed",
+    "color": "d73a4a",
+    "description": "A tracked target check failed or needs action; see body for cause and other pending checks"
+  },
+  {
+    "name": "CI Not Verified",
+    "color": "ededed",
+    "description": "Current target-head CI unknown, stale, unavailable or missing expected checks"
+  },
+  {
+    "name": "Target Approved",
+    "color": "0e8a16",
+    "description": "Latest effective formal review by this operator is a verified approval; see revision receipt"
+  },
+  {
+    "name": "Target Changes Requested",
+    "color": "b60205",
+    "description": "Latest effective formal review by this operator requests changes; see revision receipt"
+  },
+  {
+    "name": "Target Commented",
+    "color": "1d76db",
+    "description": "Verified comment or comment-only review submitted by this operator in this review cycle"
+  },
+  {
+    "name": "Feedback Not Submitted",
+    "color": "ededed",
+    "description": "Verified that this review cycle has not submitted target feedback; drafts are not receipts"
+  },
+  {
+    "name": "Merged Without Our Approval",
+    "color": "f9d0c4",
+    "description": "Target merged without this operator's verified approval before landing"
+  },
+  {
+    "name": "Historical Import",
+    "color": "d4c5f9",
+    "description": "Saved historical report; not a fresh review"
+  },
+  {
+    "name": "repo:sonic-mgmt",
+    "color": "bfdadc",
+    "description": "Target repository sonic-net/sonic-mgmt"
+  },
+  {
+    "name": "repo:sonic-platform-daemons",
+    "color": "bfdadc",
+    "description": "Target repository sonic-net/sonic-platform-daemons"
+  },
+  {
+    "name": "repo:sonic-sairedis",
+    "color": "bfdadc",
+    "description": "Target repository sonic-net/sonic-sairedis"
+  },
+  {
+    "name": "repo:sonic-swss",
+    "color": "bfdadc",
+    "description": "Target repository sonic-net/sonic-swss"
+  },
+  {
+    "name": "repo:sonic-utilities",
+    "color": "bfdadc",
+    "description": "Target repository sonic-net/sonic-utilities"
+  }
+]
