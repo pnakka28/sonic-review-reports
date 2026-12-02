@@ -1,5 +1,5 @@
 ## Target and reviewed revision
-- Target PR:
+- Target PR: `<owner/repository>` PR `<number>` (plain text; never a target PR URL or `owner/repo#N`)
 - Reviewed head:
 - Reviewed base:
 - Report file:
@@ -23,8 +23,9 @@ Comment on report lines or reference an issue ID. Questions, severity changes an
 
 ## Publication and lifecycle
 - [ ] Public report checked for credentials, private host/path/account data and nonpublic source excerpts.
-- [ ] Findings have immutable anchors, evidence limits and existing-discussion links.
-- [ ] Two reader-action links and editable drafts include this report PR backlink.
+- [ ] Findings have immutable pinned-source anchors, evidence limits and plain-text existing-discussion references.
+- [ ] Title, body, report and commit message contain no target PR/issue URL, `owner/repo#N` or target `#N` (see WORKFLOW "Target references").
+- [ ] Editable drafts identify the target in plain text; any backlink to this report is the submitter's choice.
 - [ ] Target head is current, or report prominently marked stale.
 - [ ] No automatic target feedback or merge implied.
 - [ ] Base and head are both in pnakka28/sonic-review-reports; base is main.
