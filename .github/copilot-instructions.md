@@ -5,6 +5,11 @@
 - Never push or open report PRs against upstream or a target `sonic-net` repository.
 - Keep one independent feature branch and one report PR per target PR. Reuse that branch for
   revisions; never discard discussion by creating a replacement PR.
+- Never link or auto-reference target PRs/issues anywhere you publish (PR titles, bodies, comments,
+  commit messages, report files): no `https://github.com/<owner>/<repo>/pull/...` URLs, no
+  `owner/repo#N`, no target `#N`. GitHub records these as "mentioned this pull request" on the
+  target. Use plain text such as `sonic-net/sonic-mgmt` PR `12345`; pinned blob/commit source links
+  are allowed. See WORKFLOW "Target references". Existing reports are left as published.
 - Keep reports under `reports/<repository>/<target-number>.md`. Preserve actual head/base pins,
   dates, participants, validation limits, stable IDs and dated disposition history.
 - Apply one origin category, one workflow state and the target repository label. Historical

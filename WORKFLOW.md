@@ -45,7 +45,7 @@ publication; a clean keyword scan alone does not establish that content is publi
 6. Screen the content for public suitability and validate the staged scope and Markdown links.
    Run `git diff --cached --check`; do not stage unrelated work.
 7. Obtain user authorization for the commit and fork push. Use a signed-off commit such as
-   `[reports/sonic-mgmt]: Add review for PR #12345`, plus the required co-author trailer.
+   `[reports/sonic-mgmt]: Add review for PR 12345`, plus the required co-author trailer.
    Never commit on `main`, amend existing commits or force-push without explicit authorization.
 8. Reverify the push destination immediately before pushing. Use explicit `gh --repo`, `--base`
    and `--head`; do not rely on GitHub CLI's upstream inference.
@@ -58,12 +58,36 @@ Example for an already reviewed and authorized report branch (Windows cmd.exe):
 ```cmd
 git remote get-url --push origin
 git push -u origin reviews/sonic-mgmt-pr-12345
-gh pr create --repo pnakka28/sonic-review-reports --base main --head reviews/sonic-mgmt-pr-12345 --title "Focused Review: sonic-mgmt #12345" --body-file report-pr-body.md
+gh pr create --repo pnakka28/sonic-review-reports --base main --head reviews/sonic-mgmt-pr-12345 --title "Focused Review: sonic-mgmt PR 12345" --body-file report-pr-body.md
 ```
 
 Only push when `origin` resolves exclusively to
 `https://github.com/pnakka28/sonic-review-reports.git`. Never accept a similarly named upstream
 remote as a publication destination.
+
+## Target references (no backlinks)
+
+GitHub adds a "mentioned this pull request" event to a target PR whenever a report PR body,
+report PR comment or pushed commit message references it. Reports must not create those events.
+
+- Identify the target in plain text only, for example `sonic-net/sonic-mgmt` PR `12345`.
+  Keep the repository and number in code spans or separated by the word "PR".
+- Never write a target PR, Files-changed, review-thread or comment URL
+  (`https://github.com/<owner>/<repo>/pull/<n>...`) in report PR titles, bodies, comments,
+  commit messages or report files.
+- Never write `<owner>/<repo>#<n>`, `#<n>` or `GH-<n>` for target PRs or issues. In this fork a
+  bare `#<n>` refers to a fork PR, so use it only for genuine report-PR references.
+- Refer to existing target discussion by file, line, author and comment ID in plain text, for
+  example "thread on `scripts/portstat:187` (comment `r4699198285`)".
+- Immutable source links to a pinned commit are allowed and required for grounding, such as
+  `https://github.com/sonic-net/sonic-utilities/blob/<full-sha>/<path>#L10-L20`. These
+  reference files, not the PR, so they do not create a PR mention.
+- Before pushing or editing a PR body, search the staged report, PR body and commit message for
+  `/pull/[0-9]`, `/issues/[0-9]` and `[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+#[0-9]`. Any match that
+  points at a target repository must be rewritten before publication.
+
+Existing reports published before this rule are left unchanged unless separately requested.
+Rewriting their history or PR bodies would not remove events that GitHub already recorded.
 
 ## Labels
 

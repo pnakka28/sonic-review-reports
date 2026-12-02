@@ -1,6 +1,6 @@
-# Review: <owner/repository> #<target-number>
+# Review: `<owner/repository>` PR `<target-number>`
 
-**Target:** <target PR URL>  
+**Target:** `<owner/repository>` PR `<target-number>` (plain text only; no target PR URL or `owner/repo#N`)  
 **Reviewed head:** `<SHA>`  
 **Reviewed base:** `<SHA>`  
 **Review date:** <date>  
@@ -20,8 +20,8 @@
 
 | ID | Kind / severity | Disposition | Evidence / existing discussion |
 |---|---|---|---|
-| R1 | Blocking / P2 | Open | <link> |
-| N1 | Nit / P3 | Open | <link> |
+| R1 | Blocking / P2 | Open | <pinned source link; existing thread as file:line + comment ID in plain text> |
+| N1 | Nit / P3 | Open | <pinned source link> |
 
 IDs are unique within this report PR, stable across edits and never reused. Changing severity does not change the ID. Do not invent a finding to fill a template row.
 
@@ -37,7 +37,7 @@ IDs are unique within this report PR, stable across edits and never reused. Chan
 **Evidence:** <source facts versus executed controls versus author-reported/runtime evidence>.  
 **Introduced or inherited:** <direct regression / new-path gap / pre-existing>.  
 **Requested correction:** <smallest appropriate fix or precise question>.  
-**Discussion:** <existing target thread, actual author response, resolution versus technical agreement>.  
+**Discussion:** <existing target thread as plain-text file:line, author and comment ID; actual author response; resolution versus technical agreement>.  
 **Revision history:** <human question, response and changed conclusion; retain withdrawals>.
 
 ## Validation and limitations
@@ -54,15 +54,17 @@ Use issue IDs in comments. Answer questions and update report/drafts with eviden
 
 ## Reader actions
 
+Open the target PR yourself (`<owner/repository>` PR `<target-number>`); this report does not link it, to avoid creating a mention event on the target.
+
 If blockers remain:
-1. <target Files changed URL> — choose Request changes manually, paste/edit linked draft.
-2. <target conversation URL> — comment as questions without review verdict.
+1. Files changed tab — choose Request changes manually, paste/edit the draft.
+2. Conversation tab — comment as questions without a review verdict.
 
 If no blockers remain:
-1. <target conversation URL> — comment without approval, paste/edit linked draft.
-2. <target Files changed URL> — choose Approve manually with the linked comment draft.
+1. Conversation tab — comment without approval, paste/edit the draft.
+2. Files changed tab — choose Approve manually with the comment draft.
 
-Both drafts must include the specific report PR backlink. Links only navigate; they do not authenticate, prefill a guaranteed verdict, submit or merge. The submitter uses their own account and judgment. Check for stale target head and existing duplicate feedback first.
+Whether a submitted draft links back to this report is the submitter's choice. Nothing here authenticates, prefills a guaranteed verdict, submits or merges. The submitter uses their own account and judgment. Check for stale target head and existing duplicate feedback first.
 
 ## Lifecycle
 
